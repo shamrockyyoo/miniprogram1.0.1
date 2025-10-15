@@ -1,0 +1,257 @@
+.header {
+  background: #58a7ac;
+  color: white;
+  padding: 30rpx;
+  text-align: center;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.form-container {
+  padding: 20rpx;
+  height: calc(100vh - 200rpx);
+}
+
+.loading-state {
+  text-align: center;
+  padding: 100rpx 20rpx;
+  color: #7f8c8d;
+  font-size: 28rpx;
+}
+
+.form-section {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin: 0 auto 20rpx;
+  max-width: 95%;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 25rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f1f2f6;
+}
+
+.form-group {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 15rpx;
+}
+
+/* 产品类型指示器 */
+.mode-indicator {
+  text-align: center;
+  margin-bottom: 30rpx;
+  padding: 20rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+}
+
+.mode-tag {
+  padding: 12rpx 24rpx;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.mode-tag.regular {
+  background: #58a7ac;
+}
+
+.mode-tag.current {
+  background: #e7783c;
+}
+
+.button-row {
+  display: flex;
+  gap: 10rpx;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+}
+
+.btn-inline {
+  padding: 20rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  color: #fff;
+  text-align: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.add-btn { background: #58a7ac; }
+.delete-btn { background: #7b7b7b; }
+.rename-btn { background: #79c1c5; }
+.sort-btn { background: #a3a3a3; }
+
+.inline-hint {
+  color: #9aa0a6;
+  margin-left: 12rpx;
+  font-size: 24rpx;
+}
+
+.form-input, .form-picker {
+  background: #f5f7fa;
+  border: 1rpx solid #e1e4ea;
+  border-radius: 10rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+}
+
+.form-row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.form-group.half {
+  flex: 1;
+}
+
+.reminder-setting {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx 0;
+  border-top: 1rpx solid #f1f2f6;
+  margin-top: 20rpx;
+}
+
+.reminder-label {
+  font-size: 28rpx;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.bottom-spacing {
+  height: 40rpx;
+}
+
+.bottom-actions {
+  background: white;
+  padding: 30rpx;
+  border-top: 1rpx solid #eee;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 92%;
+  max-width: 700rpx;
+  margin: 0 auto 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 -2rpx 10rpx rgba(0,0,0,0.1);
+}
+
+.btn.large {
+  width: 100%;
+  padding: 28rpx 0;
+  font-size: 32rpx;
+  border-radius: 50rpx;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+  z-index: 1000;
+  padding: 40rpx;
+}
+
+.modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 20rpx;
+  width: 100%;
+  max-width: 600rpx;
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 40rpx 30rpx 20rpx;
+  text-align: center;
+  border-bottom: 1rpx solid #f1f2f6;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.modal-body {
+  padding: 40rpx 30rpx;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 25rpx;
+  border: 2rpx solid #e9ecef;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  min-height: 90rpx;
+  background: #f5f7fa;
+}
+
+.modal-text {
+  display: block;
+  font-size: 28rpx;
+  color: #2c3e50;
+  margin-bottom: 15rpx;
+  text-align: center;
+}
+
+.modal-warning {
+  display: block;
+  font-size: 24rpx;
+  color: #e7783c;
+  text-align: center;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 20rpx;
+  padding: 0 30rpx 30rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  border-radius: 12rpx;
+}
+
+.form-container {
+  width: 92%;
+  max-width: 700rpx;
+  margin: 0 auto;
+}
+
+/* 去掉收益设置的灰色底色 */
+.mode-indicator {
+  background: transparent !important; /* 去掉灰色背景 */
+}

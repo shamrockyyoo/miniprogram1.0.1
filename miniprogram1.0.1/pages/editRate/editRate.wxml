@@ -1,0 +1,95 @@
+<view class="container">
+  <view class="header">
+    <text class="title">修改活期利率</text>
+    <text class="subtitle" wx:if="{{product}}">{{product.platform}} - {{product.productType}}</text>
+  </view>
+
+  <scroll-view class="form-container" scroll-y>
+    <!-- 加载状态 -->
+    <view wx:if="{{isLoading}}" class="loading-state">
+      <text>加载中...</text>
+    </view>
+
+    <view wx:else class="form-content">
+      <!-- 当前利率信息 -->
+      <view class="form-section">
+        <view class="section-title">当前信息</view>
+        <view class="current-info">
+          <view class="info-item">
+            <text class="label">当前利率:</text>
+            <text class="value highlight">{{product.currentRate}}%</text>
+          </view>
+          <view class="info-item">
+            <text class="label">投资金额:</text>
+            <text class="value">
+              {{product.currency === 'USD' ? '$' : product.currency === 'BTC' ? '₿' : '¥'}}{{product.amount}}{{product.currency === 'BTC' ? '' : '.00'}}
+            </text>
+          </view>
+          <view class="info-item" wx:if="{{product.rateHistory && product.rateHistory.length > 0}}">
+            <text class="label">历史变动:</text>
+            <text class="value link" bindtap="viewRateHistory">查看记录 ({{product.rateHistory.length}}次)</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 新利率设置 -->
+      <view class="form-section">
+        <view class="section-title">新利率设置</view>
+        
+        <view class="form-group">
+          <view class="form-label">新利率 (%)</view>
+          <!-- 修改：使用digit键盘，允许小数点 -->
+          <input 
+            class="form-input rate-input" 
+            placeholder="请输入新利率" 
+            value="{{newRate}}" 
+            bindinput="onNewRateInput"
+            type="digit"
+          />
+        </view>
+
+        <view class="form-group">
+          <view class="form-label">生效时间</view>
+          <view class="time-selection">
+            <view class="time-option {{!showDatePicker ? 'active' : ''}}" bindtap="useCurrentDate">
+              <text class="option-text">立即生效</text>
+            </view>
+            <view class="time-option {{showDatePicker ? 'active' : ''}}" bindtap="toggleDatePicker">
+              <text class="option-text">选择时间</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 自定义时间选择 -->
+        <view class="custom-time" wx:if="{{showDatePicker}}">
+          <view class="form-row">
+            <view class="form-group half">
+              <view class="form-label">生效日期</view>
+              <picker class="form-picker" mode="date" value="{{effectiveDate}}" bindchange="onEffectiveDateChange">
+                <view class="picker-content {{effectiveDate ? '' : 'placeholder'}}">{{effectiveDate || '选择日期'}}</view>
+              </picker>
+            </view>
+            <view class="form-group half">
+              <view class="form-label">生效时间</view>
+              <picker class="form-picker" mode="time" value="{{effectiveTime}}" bindchange="onEffectiveTimeChange">
+                <view class="picker-content {{effectiveTime ? '' : 'placeholder'}}">{{effectiveTime || '选择时间'}}</view>
+              </picker>
+            </view>
+          </view>
+        </view>
+
+        <!-- 生效时间预览 -->
+        <view class="preview-section">
+          <text class="preview-label">将在以下时间生效:</text>
+          <text class="preview-time">{{showDatePicker ? effectiveDate + ' ' + effectiveTime : '立即生效'}}</text>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="action-section">
+        <button class="btn large primary" bindtap="submitRateChange">确认修改</button>
+        <button class="btn large secondary" bindtap="navigateBack">取消</button>
+      </view>
+    </view>
+  </scroll-view>
+</view>

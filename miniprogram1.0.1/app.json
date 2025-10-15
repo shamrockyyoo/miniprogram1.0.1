@@ -1,0 +1,61 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/products/products",
+    "pages/calendar/calendar",
+    "pages/add/add",
+    "pages/editRate/editRate",
+    "pages/editProduct/editProduct"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#58a7ac",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f7fa",
+    "enablePullDownRefresh": false,
+    "navigationStyle": "default"
+  },
+  "tabBar": {
+    "color": "#7f8c8d",
+    "selectedColor": "#58a7ac",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/products/products",
+        "iconPath": "images/products.png",
+        "selectedIconPath": "images/products-active.png",
+        "text": "产品管理"
+      },
+      {
+        "pagePath": "pages/calendar/calendar",
+        "iconPath": "images/calendar.png",
+        "selectedIconPath": "images/calendar-active.png",
+        "text": "收益日历"
+      },
+      {
+        "pagePath": "pages/add/add",
+        "iconPath": "images/add.png",
+        "selectedIconPath": "images/add-active.png",
+        "text": "新增产品"
+      }
+    ]
+  },
+  "networkTimeout": {
+    "request": 10000,
+    "downloadFile": 10000
+  },
+  "debug": false,
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "requiredPrivateInfos": [
+    "chooseAddress"
+  ]
+}

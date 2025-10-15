@@ -1,0 +1,363 @@
+page {
+  background-color: #f5f7fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif;
+  height: 100%;
+}
+
+.container {
+  padding: 0;
+  height: 100%;
+}
+
+/* 卡片样式 */
+.card {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 按钮样式 */
+.btn {
+  border-radius: 12rpx;
+  padding: 20rpx 40rpx;
+  font-size: 32rpx;
+  border: none;
+  transition: all 0.3s;
+}
+
+.btn.primary {
+  background: #58a7ac;
+  color: white;
+}
+
+.btn.primary:active {
+  background: #4a979c;
+  transform: scale(0.98);
+}
+
+.btn.secondary {
+  background: #95a5a6;
+  color: white;
+}
+
+.btn.secondary:active {
+  background: #879596;
+  transform: scale(0.98);
+}
+
+.btn.danger {
+  background: #e7783c;
+  color: white;
+}
+
+.btn.danger:active {
+  background: #d5692d;
+  transform: scale(0.98);
+}
+
+.btn.small {
+  padding: 16rpx 32rpx;
+  font-size: 28rpx;
+}
+
+.btn.large {
+  padding: 28rpx 0;
+  font-size: 32rpx;
+  border-radius: 50rpx;
+}
+
+/* 文字样式 */
+.text-urgent {
+  color: #e7783c;
+  font-weight: bold;
+}
+
+.text-success {
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.text-muted {
+  color: #7f8c8d;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #7f8c8d;
+  font-size: 28rpx;
+}
+
+/* 滚动条优化 */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  color: transparent;
+}
+
+/* 安全区域适配 */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-area-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* 加载状态 */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60rpx;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #7f8c8d;
+  margin-left: 20rpx;
+}
+
+/* 模态框背景 */
+.modal-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* 响应式布局 */
+@media (max-width: 600rpx) {
+  .card {
+    padding: 20rpx;
+    margin-bottom: 15rpx;
+  }
+  
+  .btn {
+    padding: 18rpx 32rpx;
+    font-size: 30rpx;
+  }
+}
+
+/* 动画效果 */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* === 新增：共享功能样式 === */
+.share-section {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin: 20rpx;
+}
+
+.share-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 20rpx;
+}
+
+.share-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.share-btn {
+  flex: 1;
+  background: #3498db;
+  color: white;
+  border-radius: 12rpx;
+  padding: 25rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.share-btn:active {
+  background: #2980b9;
+  transform: scale(0.98);
+}
+
+.share-link {
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  padding: 25rpx;
+  margin-top: 15rpx;
+  border: 1rpx solid #e1e4ea;
+}
+
+.share-link-text {
+  font-size: 26rpx;
+  color: #2c3e50;
+  word-break: break-all;
+}
+
+.copy-btn {
+  background: #58a7ac;
+  color: white;
+  border-radius: 8rpx;
+  padding: 15rpx 25rpx;
+  font-size: 24rpx;
+  margin-top: 15rpx;
+}
+
+/* === 新增：用户ID样式 === */
+.user-id-display {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin: 20rpx;
+  text-align: center;
+}
+
+.user-id-label {
+  font-size: 28rpx;
+  color: #7f8c8d;
+  margin-bottom: 10rpx;
+}
+
+.user-id-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #58a7ac;
+}
+
+/* === 新增：货币符号样式 === */
+.currency-symbol {
+  font-weight: bold;
+}
+
+.currency-symbol.cny {
+  color: #e74c3c;
+}
+
+.currency-symbol.usd {
+  color: #27ae60;
+}
+
+.currency-symbol.btc {
+  color: #f39c12;
+}
+
+/* === 新增：备注样式 === */
+.product-remark {
+  background: #fff8e1;
+  border-radius: 8rpx;
+  padding: 15rpx 20rpx;
+  margin: 15rpx 0;
+  border-left: 4rpx solid #ffc107;
+}
+
+.remark-label {
+  font-size: 24rpx;
+  color: #7f8c8d;
+  margin-bottom: 5rpx;
+}
+
+.remark-content {
+  font-size: 26rpx;
+  color: #2c3e50;
+  line-height: 1.4;
+}
+
+/* === 新增：视图切换样式 === */
+.view-switcher {
+  display: flex;
+  background: white;
+  border-radius: 16rpx;
+  margin: 15rpx 20rpx;
+  padding: 10rpx;
+}
+
+.view-option {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  font-size: 26rpx;
+  color: #7f8c8d;
+  border-radius: 12rpx;
+  margin: 0 5rpx;
+}
+
+.view-option.active {
+  background: #58a7ac;
+  color: white;
+  font-weight: bold;
+}
+
+/* === 新增：统计卡片样式 === */
+.stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+  margin: 20rpx;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 45%;
+  background: white;
+  border-radius: 16rpx;
+  padding: 25rpx;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #7f8c8d;
+}
+
+.stat-card.highlight {
+  background: linear-gradient(135deg, #58a7ac, #4a979c);
+  color: white;
+}
+
+.stat-card.highlight .stat-value {
+  color: white;
+}
+
+.stat-card.highlight .stat-label {
+  color: rgba(255, 255, 255, 0.9);
+}

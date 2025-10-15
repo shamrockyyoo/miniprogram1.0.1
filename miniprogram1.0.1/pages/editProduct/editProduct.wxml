@@ -1,0 +1,203 @@
+<view class="container">
+  <view class="header">
+    <text class="title">修改产品</text>
+  </view>
+
+  <scroll-view class="form-container" scroll-y>
+    <!-- 加载状态 -->
+    <view wx:if="{{isLoading}}" class="loading-state">
+      <text>加载中...</text>
+    </view>
+
+    <view wx:else>
+      <!-- 基本信息 -->
+      <view class="form-section">
+        <view class="section-title">基本信息</view>
+
+        <!-- 产品类型 -->
+        <view class="form-group">
+          <view class="form-label">产品类型</view>
+          <picker class="form-picker" range="{{['定期', '活期']}}" value="{{productModeIndex}}" bindchange="onProductModeChange">
+            <view class="picker-content">{{productMode === 'regular' ? '定期' : '活期'}}</view>
+          </picker>
+        </view>
+
+        <!-- 平台选择 -->
+        <view class="form-group">
+          <view class="form-label">平台名称</view>
+          <picker class="form-picker" range="{{platforms}}" value="{{platformIndex}}" bindchange="onPlatformChange">
+            <view class="picker-content {{form.platform ? '' : 'placeholder'}}">
+              {{form.platform || '点击选择'}}
+            </view>
+          </picker>
+        </view>
+
+        <!-- 产品选择 -->
+        <view class="form-group">
+          <view class="form-label">产品名称</view>
+          <picker class="form-picker" range="{{productTypes}}" value="{{productTypeIndex}}" bindchange="onProductTypeChange">
+            <view class="picker-content {{form.productType ? '' : 'placeholder'}}">
+              {{form.productType || '点击选择'}}
+            </view>
+          </picker>
+        </view>
+
+        <!-- 货币类型 -->
+        <view class="form-group">
+          <view class="form-label">货币类型</view>
+          <picker class="form-picker" range="{{currencyList}}" value="{{currencyIndex}}" bindchange="onCurrencyChange">
+            <view class="picker-content">
+              {{currencyList[currencyIndex] === 'CNY' ? '人民币 (¥)' : (currencyList[currencyIndex] === 'USD' ? '美元 ($)' : '比特币 (₿)')}}
+            </view>
+          </picker>
+        </view>
+
+        <!-- 投资金额 -->
+        <view class="form-group">
+          <view class="form-label">投资金额</view>
+          <input 
+            class="form-input" 
+            type="digit" 
+            placeholder="{{form.currency === 'BTC' ? '例如：0.12345678' : '例如：10000'}}" 
+            value="{{form.amount}}" 
+            bindinput="onAmountInput" 
+          />
+        </view>
+
+        <!-- 备注 -->
+        <view class="form-group">
+          <view class="form-label">备注</view>
+          <input 
+            class="form-input" 
+            type="text" 
+            placeholder="可选：输入产品备注信息" 
+            value="{{form.remark}}" 
+            bindinput="onRemarkInput" 
+          />
+        </view>
+      </view>
+
+      <!-- 收益设置 -->
+      <view class="form-section">
+        <view class="section-title">收益设置</view>
+
+        <!-- 定期产品设置 -->
+        <view wx:if="{{productMode === 'regular'}}">
+          <view class="mode-indicator">
+            <text class="mode-tag regular">定期产品</text>
+          </view>
+          
+          <view class="form-row">
+            <view class="form-group half">
+              <view class="form-label">高收益率 (%)</view>
+              <input class="form-input" type="digit" placeholder="例如：5.00" value="{{form.highRate}}" bindinput="onHighRateInput" />
+            </view>
+            <view class="form-group half">
+              <view class="form-label">基础收益率 (%)</view>
+              <input class="form-input" type="digit" placeholder="例如：1.00" value="{{form.baseRate}}" bindinput="onBaseRateInput" />
+            </view>
+          </view>
+
+          <view class="form-row">
+            <view class="form-group half">
+              <view class="form-label">开始日期</view>
+              <picker class="form-picker" mode="date" value="{{startDateDate}}" bindchange="onStartDateChange">
+                <view class="picker-content {{startDateDate ? '' : 'placeholder'}}">{{startDateDate || '选择开始日期'}}</view>
+              </picker>
+            </view>
+            <view class="form-group half">
+              <view class="form-label">开始时间</view>
+              <picker class="form-picker" mode="time" value="{{startDateTime}}" bindchange="onStartTimeChange">
+                <view class="picker-content {{startDateTime ? '' : 'placeholder'}}">{{startDateTime || '选择开始时间'}}</view>
+              </picker>
+            </view>
+          </view>
+
+          <view class="form-row">
+            <view class="form-group half">
+              <view class="form-label">结束日期</view>
+              <picker class="form-picker" mode="date" value="{{endDateDate}}" bindchange="onEndDateChange">
+                <view class="picker-content {{endDateDate ? '' : 'placeholder'}}">{{endDateDate || '选择结束日期'}}</view>
+              </picker>
+            </view>
+            <view class="form-group half">
+              <view class="form-label">结束时间</view>
+              <picker class="form-picker" mode="time" value="{{endDateTime}}" bindchange="onEndTimeChange">
+                <view class="picker-content {{endDateTime ? '' : 'placeholder'}}">{{endDateTime || '选择结束时间'}}</view>
+              </picker>
+            </view>
+          </view>
+
+          <view class="reminder-setting">
+            <text class="reminder-label">启用日历提醒</text>
+            <switch checked="{{form.enableReminder}}" bindchange="onReminderChange" />
+          </view>
+        </view>
+
+        <!-- 活期产品设置 -->
+        <view wx:else>
+          <view class="mode-indicator">
+            <text class="mode-tag current">活期产品</text>
+          </view>
+          
+          <view class="form-group">
+            <view class="form-label">当前利率 (%)</view>
+            <input class="form-input" type="digit" placeholder="例如：3.50" value="{{form.currentRate}}" bindinput="onCurrentRateInput" />
+          </view>
+
+          <view class="form-group">
+            <view class="form-label">开始日期</view>
+            <picker class="form-picker" mode="date" value="{{currentStartDateDate}}" bindchange="onCurrentStartDateChange">
+              <view class="picker-content {{currentStartDateDate ? '' : 'placeholder'}}">{{currentStartDateDate || '选择开始日期'}}</view>
+            </picker>
+          </view>
+        </view>
+      </view>
+
+      <view class="bottom-spacing"></view>
+    </view>
+  </scroll-view>
+
+  <!-- 操作按钮 -->
+  <view class="bottom-actions">
+    <view class="action-buttons">
+      <button class="btn large primary" bindtap="updateProduct">直接修改</button>
+      <button class="btn large secondary" bindtap="showBackupConfirm">备份新建</button>
+      <button class="btn large danger" bindtap="showDeleteConfirm">删除产品</button>
+    </view>
+  </view>
+
+  <!-- 备份新建确认弹窗 -->
+  <view wx:if="{{showBackupConfirm}}" class="modal show">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">备份新建</text>
+      </view>
+      <view class="modal-body">
+        <text class="modal-text">确定要备份新建吗？</text>
+        <text class="modal-warning">当前产品将标记为"已结束"，并创建一个新的产品记录。</text>
+      </view>
+      <view class="modal-actions">
+        <button class="btn modal-btn secondary" bindtap="hideBackupConfirm">取消</button>
+        <button class="btn modal-btn primary" bindtap="backupAndCreate">确认</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 删除确认弹窗 -->
+  <view wx:if="{{showDeleteConfirm}}" class="modal show">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">删除产品</text>
+      </view>
+      <view class="modal-body">
+        <text class="modal-text">确定要删除这个产品吗？</text>
+        <text class="modal-warning">删除后数据将无法恢复！</text>
+      </view>
+      <view class="modal-actions">
+        <button class="btn modal-btn secondary" bindtap="hideDeleteConfirm">取消</button>
+        <button class="btn modal-btn danger" bindtap="deleteProduct">删除</button>
+      </view>
+    </view>
+  </view>
+</view>

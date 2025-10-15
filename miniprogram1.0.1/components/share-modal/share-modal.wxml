@@ -1,0 +1,64 @@
+<view class="modal-background" wx:if="{{showShareModal}}" catchtap="hideModal">
+  <view class="share-modal" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">共享数据</text>
+      <text class="close-btn" bindtap="hideModal">×</text>
+    </view>
+    
+    <view class="modal-content">
+      <!-- 共享链接生成 -->
+      <view class="share-section" wx:if="{{!shareLink}}">
+        <text class="section-title">生成共享链接</text>
+        <text class="section-desc">生成链接后，朋友可以通过此链接查看您的产品数据（只读）</text>
+        
+        <view class="share-options">
+          <view class="option-item">
+            <text class="option-label">共享有效期</text>
+            <picker class="option-picker" range="{{expiryOptions}}" value="{{expiryIndex}}" bindchange="onExpiryChange">
+              <view class="picker-content">{{expiryOptions[expiryIndex]}}</view>
+            </picker>
+          </view>
+        </view>
+        
+        <button class="btn primary generate-btn" bindtap="generateShareLink">生成共享链接</button>
+      </view>
+      
+      <!-- 共享链接显示 -->
+      <view class="share-section" wx:if="{{shareLink}}">
+        <text class="section-title">共享链接已生成</text>
+        <text class="section-desc">复制链接发送给朋友，他们可以查看您的产品数据</text>
+        
+        <view class="link-container">
+          <text class="link-text">{{shareLink}}</text>
+        </view>
+        
+        <view class="link-info">
+          <text class="info-item">有效期：{{expiryTime}}</text>
+          <text class="info-item">访问次数：{{accessCount}} 次</text>
+        </view>
+        
+        <view class="action-buttons">
+          <button class="btn secondary" bindtap="copyLink">复制链接</button>
+          <button class="btn primary" bindtap="shareToFriend">分享给朋友</button>
+          <button class="btn danger" bindtap="revokeShareLink">撤销共享</button>
+        </view>
+      </view>
+      
+      <!-- 已加入的共享 -->
+      <view class="share-section" wx:if="{{joinedShares.length > 0}}">
+        <text class="section-title">已加入的共享</text>
+        <scroll-view class="joined-list" scroll-y>
+          <block wx:for="{{joinedShares}}" wx:key="shareId">
+            <view class="joined-item">
+              <view class="joined-info">
+                <text class="joined-name">{{item.ownerName || '未知用户'}}</text>
+                <text class="joined-time">加入时间：{{item.joinTime}}</text>
+              </view>
+              <button class="btn small danger" bindtap="leaveShare" data-shareid="{{item.shareId}}">退出</button>
+            </view>
+          </block>
+        </scroll-view>
+      </view>
+    </view>
+  </view>
+</view>

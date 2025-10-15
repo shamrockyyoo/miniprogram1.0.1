@@ -1,0 +1,294 @@
+.header {
+  background: #58a7ac;
+  color: white;
+  padding: 30rpx;
+  text-align: center;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.subtitle {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.stats-tabs {
+  display: flex;
+  background: white;
+  border-bottom: 1rpx solid #eee;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 25rpx 0;
+  font-size: 28rpx;
+  color: #7f8c8d;
+}
+
+.tab-item.active {
+  color: #58a7ac;
+  font-weight: bold;
+  border-bottom: 4rpx solid #58a7ac;
+}
+
+.tab-content {
+  padding: 20rpx;
+}
+
+.dashboard {
+  display: flex;
+  padding: 20rpx;
+  gap: 20rpx;
+  margin-top: -20rpx;
+}
+
+.dashboard .card {
+  flex: 1;
+  text-align: center;
+  padding: 25rpx;
+}
+
+.card.warning {
+  background: rgba(231, 120, 60, 0.5); /* 修改：e7783c 20%透明度 */
+  border-left: 8rpx solid #e7783c;
+}
+
+.card.regular {
+  background: rgba(88, 167, 172, 0.1);
+  border-left: 8rpx solid #58a7ac;
+}
+
+.card-title {
+  display: block;
+  font-size: 26rpx;
+  color: #7f8c8d;
+  margin-bottom: 10rpx;
+}
+
+.card-value {
+  display: block;
+  font-size: 38rpx;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.card-value.high-rate {
+  color: #e7783c; /* 修改：最高收益字体颜色 */
+}
+
+.reminder-section {
+  margin: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 20rpx;
+}
+
+.reminder-item {
+  background: white;
+  border-radius: 16rpx;
+  padding: 25rpx;
+  margin-bottom: 15rpx;
+  border-left: 8rpx solid #58a7ac;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1); /* 修改：添加投影 */
+  border: 1rpx solid #e9ecef; /* 修改：添加边框 */
+}
+
+.reminder-item.urgent {
+  border-left-color: #e7783c;
+  background: rgba(231, 120, 60, 0.5); /* 修改：e7783c 20%透明度 */
+  border: 1rpx solid rgba(231, 120, 60, 0.3); /* 修改：边框效果 */
+}
+
+.platform {
+  display: block;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 8rpx;
+}
+
+.product {
+  display: block;
+  font-size: 26rpx;
+  color: #7f8c8d;
+  margin-bottom: 12rpx;
+}
+
+.days {
+  display: block;
+  font-size: 28rpx;
+  color: #e7783c;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.rate {
+  display: block;
+  font-size: 26rpx;
+  color: #7f8c8d;
+}
+
+.empty-reminder {
+  text-align: center;
+  padding: 50rpx;
+  color: #95a5a6;
+  font-size: 28rpx;
+}
+
+.quick-actions {
+  display: flex;
+  gap: 20rpx;
+  padding: 0 20rpx;
+}
+
+.quick-actions .btn {
+  flex: 1;
+}
+
+.page-scroll{ 
+  height: calc(100vh - 120rpx); 
+  padding-bottom: calc(env(safe-area-inset-bottom) + 160rpx); 
+}
+
+/* 账户管理样式 */
+.account-section {
+  padding: 0;
+}
+
+.login-status, .login-prompt {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 8rpx;
+}
+
+.user-id {
+  display: block;
+  font-size: 24rpx;
+  color: #7f8c8d;
+}
+
+.account-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.action-item {
+  flex: 1;
+  text-align: center;
+  padding: 25rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+}
+
+.action-icon {
+  display: block;
+  font-size: 40rpx;
+  margin-bottom: 10rpx;
+}
+
+.action-text {
+  font-size: 26rpx;
+  color: #2c3e50;
+}
+
+.cloud-info {
+  border-top: 1rpx solid #f1f2f6;
+  padding-top: 25rpx;
+}
+
+.info-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 20rpx;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #7f8c8d;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #2c3e50;
+  font-weight: bold;
+}
+
+.info-value.success {
+  color: #27ae60;
+}
+
+.login-card {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.login-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 15rpx;
+}
+
+.login-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #7f8c8d;
+  margin-bottom: 40rpx;
+}
+
+.login-btn {
+  margin: 0 auto;
+}
+/* === 强制覆盖透明度 === */
+.card.warning {
+  background: rgba(231, 120, 60, 0.2) !important;
+}
+
+.reminder-item.urgent {
+  background: rgba(231, 120, 60, 0.2) !important;
+}

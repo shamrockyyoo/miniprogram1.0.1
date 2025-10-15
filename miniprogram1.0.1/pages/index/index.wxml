@@ -1,0 +1,111 @@
+<view class="container">
+  <view class="header">
+    <text class="title">投资收益管理</text>
+    <text class="subtitle" wx:if="{{isLoggedIn && userInfo}}">欢迎，{{userInfo.nickName}}</text>
+    <text class="subtitle" wx:else>请先登录</text>
+  </view>
+
+  <view class="stats-tabs">
+    <view class="tab-item {{currentTab === 'reminder' ? 'active' : ''}}" bindtap="switchTab" data-tab="reminder">
+      <text>到期提醒</text>
+    </view>
+    <view class="tab-item {{currentTab === 'account' ? 'active' : ''}}" bindtap="switchTab" data-tab="account">
+      <text>账户管理</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="page-scroll">
+    <view class="tab-content" wx:if="{{currentTab === 'reminder'}}">
+      <view class="dashboard">
+        <view class="card warning">
+          <text class="card-title">即将到期</text>
+          <text class="card-value">{{expiringCount}}</text>
+        </view>
+        <view class="card">
+          <text class="card-title">最高收益</text>
+          <text class="card-value high-rate">{{highestRate}}%</text>
+        </view>
+        <view class="card">
+          <text class="card-title">平均收益</text>
+          <text class="card-value">{{averageRate}}%</text>
+        </view>
+        <view class="card">
+          <text class="card-title">产品总数</text>
+          <text class="card-value">{{totalProducts}}</text>
+        </view>
+      </view>
+
+      <view class="reminder-section">
+        <view class="section-title">到期提醒</view>
+        <block wx:for="{{reminders}}" wx:key="id">
+          <view class="reminder-item {{item.urgent ? 'urgent' : ''}}">
+            <text class="platform">{{item.platform}}</text>
+            <text class="product">{{item.productType}}</text>
+            <text class="days">{{item.days}}天后到期</text>
+            <text class="rate">{{item.highRate}}% → {{item.baseRate}}%</text>
+          </view>
+        </block>
+        <view wx:if="{{reminders.length === 0}}" class="empty-reminder">
+          <text>暂无即将到期的产品</text>
+        </view>
+      </view>
+
+      <!-- 删除管理产品和新增产品按钮 -->
+    </view>
+
+    <view class="tab-content" wx:if="{{currentTab === 'account'}}">
+      <view class="account-section">
+        <view wx:if="{{isLoggedIn}}" class="login-status">
+          <view class="user-card">
+            <image class="avatar" src="{{userInfo.avatarUrl}}" wx:if="{{userInfo && userInfo.avatarUrl}}"></image>
+            <view class="user-info">
+              <text class="user-name">{{userInfo.nickName || '用户'}}</text>
+              <text class="user-id">ID: {{coinId}}</text>
+            </view>
+          </view>
+          
+          <view class="account-actions">
+            <view class="action-item" bindtap="syncData">
+              <text class="action-icon">🔄</text>
+              <text class="action-text">同步数据</text>
+            </view>
+            <view class="action-item" bindtap="shareData">
+              <text class="action-icon">🔗</text>
+              <text class="action-text">共享数据</text>
+            </view>
+            <view class="action-item" bindtap="logout">
+              <text class="action-icon">🚪</text>
+              <text class="action-text">退出登录</text>
+            </view>
+          </view>
+
+          <view class="cloud-info">
+            <text class="info-title">云端存储</text>
+            <view class="info-item">
+              <text class="info-label">产品数量:</text>
+              <text class="info-value">{{totalProducts}}个</text>
+            </view>
+            <view class="info-item">
+              <text class="info-label">用户ID:</text>
+              <text class="info-value">{{coinId}}</text>
+            </view>
+            <view class="info-item">
+              <text class="info-label">数据状态:</text>
+              <text class="info-value success">已同步</text>
+            </view>
+          </view>
+        </view>
+
+        <view wx:else class="login-prompt">
+          <view class="login-card">
+            <text class="login-title">登录账户</text>
+            <text class="login-desc">登录后可在多设备同步您的投资数据</text>
+            <button class="btn primary large login-btn" bindtap="getUserProfile">
+              微信一键登录
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

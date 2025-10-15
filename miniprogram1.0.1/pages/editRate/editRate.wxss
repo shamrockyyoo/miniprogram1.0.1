@@ -1,0 +1,227 @@
+.header {
+  background: #58a7ac;
+  color: white;
+  padding: 30rpx;
+  text-align: center;
+}
+
+.title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.subtitle {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.form-container {
+  padding: 20rpx;
+  height: calc(100vh - 200rpx);
+}
+
+.loading-state {
+  text-align: center;
+  padding: 100rpx 20rpx;
+  color: #7f8c8d;
+  font-size: 28rpx;
+}
+
+.form-content {
+  padding-bottom: 40rpx;
+}
+
+.form-section {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin: 0 auto 20rpx;
+  max-width: 95%;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 25rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f1f2f6;
+}
+
+.current-info {
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  padding: 25rpx;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #7f8c8d;
+}
+
+.value {
+  font-size: 28rpx;
+  color: #2c3e50;
+  font-weight: bold;
+}
+
+.value.highlight {
+  color: #e7783c;
+  font-size: 32rpx;
+}
+
+.value.link {
+  color: #58a7ac;
+  text-decoration: underline;
+}
+
+.form-group {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 15rpx;
+}
+
+.form-input, .form-picker {
+  background: #f5f7fa;
+  border: 1rpx solid #e1e4ea;
+  border-radius: 10rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 修改：增加利率输入框高度 */
+.rate-input {
+  min-height: 80rpx;
+  padding: 30rpx 24rpx;
+}
+
+.picker-content.placeholder {
+  color: #95a5a6;
+}
+
+/* 时间选择 */
+.time-selection {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.time-option {
+  flex: 1;
+  text-align: center;
+  padding: 25rpx;
+  background: #f8f9fa;
+  border: 2rpx solid transparent;
+  border-radius: 12rpx;
+  transition: all 0.3s;
+}
+
+.time-option.active {
+  background: #e8f6f3;
+  border-color: #58a7ac;
+}
+
+.option-text {
+  font-size: 28rpx;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.custom-time {
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  padding: 25rpx;
+  margin-top: 10rpx;
+}
+
+.form-row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.form-group.half {
+  flex: 1;
+}
+
+/* 预览区域 */
+.preview-section {
+  background: #e8f6f3;
+  border-radius: 12rpx;
+  padding: 25rpx;
+  text-align: center;
+  margin-top: 20rpx;
+}
+
+.preview-label {
+  display: block;
+  font-size: 26rpx;
+  color: #7f8c8d;
+  margin-bottom: 10rpx;
+}
+
+.preview-time {
+  display: block;
+  font-size: 30rpx;
+  color: #58a7ac;
+  font-weight: bold;
+}
+
+/* 操作按钮 */
+.action-section {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin: 0 auto;
+  max-width: 95%;
+}
+
+.action-section .btn {
+  margin-bottom: 20rpx;
+}
+
+.action-section .btn:last-child {
+  margin-bottom: 0;
+}
+
+.btn.large {
+  width: 100%;
+  padding: 28rpx 0;
+  font-size: 32rpx;
+  border-radius: 50rpx;
+}
+
+.btn.primary {
+  background: #58a7ac;
+  color: white;
+}
+
+.btn.secondary {
+  background: #a3a3a3;
+  color: white;
+}
+
+.form-container {
+  width: 92%;
+  max-width: 700rpx;
+  margin: 0 auto;
+}

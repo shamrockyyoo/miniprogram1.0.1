@@ -1,0 +1,100 @@
+<view class="container">
+  <view class="header">
+    <text class="title">产品管理</text>
+    <text class="subtitle">共{{products.length}}个投资产品</text>
+  </view>
+
+  <view class="filter-bar">
+    <view class="filter-item {{currentFilter === 'active' ? 'active' : ''}}" bindtap="setFilter" data-filter="active">
+      <text>进行中</text>
+    </view>
+    <view class="filter-item {{currentFilter === 'expiring' ? 'active' : ''}}" bindtap="setFilter" data-filter="expiring">
+      <text>即将到期</text>
+    </view>
+    <view class="filter-item {{currentFilter === 'all' ? 'active' : ''}}" bindtap="setFilter" data-filter="all">
+      <text>全部</text>
+    </view>
+  </view>
+
+  <scroll-view class="product-list" scroll-y>
+    <!-- 加载状态 -->
+    <view wx:if="{{isLoading}}" class="loading-state">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 产品列表 -->
+    <block wx:for="{{filteredProducts}}" wx:key="id">
+      <view class="product-card {{item.productMode === 'current' ? 'current' : ''}} {{item.urgent ? 'urgent' : ''}} {{item.expired ? 'expired' : ''}}">
+        <view class="card-header">
+          <view class="product-info">
+            <view class="product-title">
+              <text class="mode-tag {{item.productMode === 'current' ? 'current' : 'regular'}}" style="background-color: {{item.modeColor}}">{{item.modeText}}</text>
+              <text class="platform">{{item.platform}}</text>
+              <text class="product-type">{{item.productType}}</text>
+            </view>
+            <!-- 备注显示 -->
+            <view class="remark-section" wx:if="{{item.hasRemark}}">
+              <text class="remark-text">📝 {{item.remarkText}}</text>
+            </view>
+            <view class="rate-history" wx:if="{{item.rateHistoryText}}">
+              <text class="rate-history-text">📈 {{item.rateHistoryText}}</text>
+            </view>
+          </view>
+          <view class="status {{item.statusClass}}" style="background-color: {{item.statusColor === '#ff0000' ? 'rgba(255, 0, 0, 0.1)' : (item.statusClass === 'active' ? '#e8f6f3' : '#f1f2f6')}}; color: {{item.statusColor}}">
+            <text>{{item.statusText}}</text>
+          </view>
+        </view>
+
+        <view class="card-content">
+          <!-- 定期产品显示时间范围 -->
+          <view class="info-row" wx:if="{{item.productMode === 'regular'}}">
+            <text class="label">收益期:</text>
+            <text class="value">{{item.startDate}} 至 {{item.endDate}}</text>
+          </view>
+          
+          <!-- 活期产品显示开始时间 -->
+          <view class="info-row" wx:if="{{item.productMode === 'current'}}">
+            <text class="label">开始时间:</text>
+            <text class="value">{{item.currentStartDate}} 起</text>
+          </view>
+          
+          <view class="info-row">
+            <text class="label">当前收益率:</text>
+            <text class="rate" style="color: {{item.productMode === 'current' ? '#e7783c' : '#58a7ac'}}">
+              {{item.productMode === 'regular' ? item.highRate : item.currentRate}}%
+              <text wx:if="{{item.productMode === 'regular'}}"> → {{item.baseRate}}%</text>
+            </text>
+          </view>
+          
+          <view class="info-row">
+            <text class="label">投资金额:</text>
+            <text class="value">
+              {{item.currency === 'USD' ? '$' : (item.currency === 'BTC' ? '₿' : '¥')}}{{item.amount}}
+            </text>
+          </view>
+          
+          <view class="info-row" wx:if="{{item.productMode === 'regular'}}">
+            <text class="label">剩余时间:</text>
+            <text class="value {{item.urgent ? 'text-urgent' : ''}}">
+              {{item.days > 0 ? item.days + '天' : '已过期'}}
+            </text>
+          </view>
+        </view>
+
+        <view class="card-actions">
+          <view class="action-buttons">
+            <!-- 活期产品显示修改利率按钮 -->
+            <button class="btn small edit-rate-btn" wx:if="{{item.productMode === 'current'}}" bindtap="editRate" data-id="{{item.id}}">修改利率</button>
+            <!-- 所有产品都显示修改产品按钮 -->
+            <button class="btn small edit-product-btn" bindtap="editProduct" data-id="{{item.id}}">修改产品</button>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{!isLoading && filteredProducts.length === 0}}" class="empty-state">
+      <text class="empty-text">暂无产品数据</text>
+      <text class="empty-subtext">点击底部"新增产品"按钮创建第一个产品</text>
+    </view>
+  </scroll-view>
+</view>
